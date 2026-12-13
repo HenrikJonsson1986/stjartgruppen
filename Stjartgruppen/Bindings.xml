@@ -4,6 +4,4 @@
 	     button's secure snippet reads. -->
 	<Binding name="CLICK StjartgruppenMarkRotate:MarkMenu" header="STJARTGRUPPEN" category="ADDONS"/>
 	<Binding name="CLICK StjartgruppenMarkRotate:PingMenu" category="ADDONS"/>
-	<Binding name="CLICK StjartgruppenMarkRotate:WheelUp" category="ADDONS"/>
-	<Binding name="CLICK StjartgruppenMarkRotate:WheelDown" category="ADDONS"/>
 </Bindings>

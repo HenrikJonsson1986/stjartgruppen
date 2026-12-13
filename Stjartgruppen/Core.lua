@@ -105,7 +105,7 @@ local function help()
     print("  /sg motd - show the message of the day window")
     print("  /sg motd off | on - stop (or start) showing it at login")
     print("  /sg options - open the options (also in Options > AddOns > Stjartgruppen)")
-    print("  /sg mark - marker and ping wheels, marker rotator: your keys and how to change them")
+    print("  /sg mark - marker and ping wheels: your keys and how to change them")
     print("  /sg version - show your version")
 end
 
@@ -126,23 +126,22 @@ SlashCmdList["STJARTGRUPPEN"] = function(msg)
         if arg == "wheel off" or arg == "wheel on" then
             StjartgruppenDB.markWheel = (arg == "wheel on")
             if ns.UpdateMarkWheel() then
-                say("default keys (Ctrl/Alt + middle mouse, Ctrl + scroll) are " .. (StjartgruppenDB.markWheel and "on" or "off"))
+                say("default wheel keys (Ctrl/Alt + middle mouse) are " .. (StjartgruppenDB.markWheel and "on" or "off"))
             else
-                say("default keys (Ctrl/Alt + middle mouse, Ctrl + scroll) will be " .. (StjartgruppenDB.markWheel and "on" or "off") .. " when combat ends")
+                say("default wheel keys (Ctrl/Alt + middle mouse) will be " .. (StjartgruppenDB.markWheel and "on" or "off") .. " when combat ends")
             end
             return
         end
-        say("marker and ping wheels (they act on the mob under your mouse when you press, otherwise your target):")
+        say("marker and ping wheels (markers go on your target; pings on the mob under your mouse when you press):")
         for _, entry in ipairs(ns.MarkKeys()) do
             print(("  %s: %s"):format(entry.name, entry.key or "|cff999999not bound|r"))
         end
         print("  Change the keys in Options > Keybindings > AddOns > Stjartgruppen.")
         print("  Marker wheel: hold the key, move the mouse toward a marker (or the red X to remove) and let go. Let go in the middle to cancel.")
         print("  Ping wheel: the same, with Attack, On My Way, Warning and Assist.")
-        print("  Next marker goes Skull, Cross, Square, Moon, Triangle, Diamond, Circle, Star. Hold Shift to start again from Skull.")
-        print("  Default keys (Ctrl + middle mouse, Alt + middle mouse, Ctrl + scroll) are " .. (StjartgruppenDB.markWheel and "on" or "off")
+        print("  In a battleground with the Battle Marks addon, the marker wheel shows Battle Marks instead (raid markers need leader or assistant there).")
+        print("  Default keys (Ctrl + middle mouse, Alt + middle mouse) are " .. (StjartgruppenDB.markWheel and "on" or "off")
             .. ": /sg mark wheel off (or on). They're only used for actions you haven't bound yourself.")
-        print("  Macro version: " .. ns.MARK_MACRO .. " (Shift: from Skull, Ctrl: remove)")
     elseif cmd == "version" then
         say("version " .. myVersion)
     else

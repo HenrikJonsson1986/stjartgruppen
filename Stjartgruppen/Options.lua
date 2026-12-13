@@ -51,7 +51,7 @@ function ns.SetupOptions()
         0, 0, 0.9, 0.05, percent, ns.ApplyWheelTransparency)
 
     addCheckbox("STJARTGRUPPEN_MARK_DEFAULT_KEYS", "markWheel", "Default wheel keys",
-        "Use Ctrl + middle mouse for the marker wheel, Alt + middle mouse for the ping wheel and Ctrl + scroll for next and previous marker, "
+        "Use Ctrl + middle mouse for the marker wheel and Alt + middle mouse for the ping wheel, "
             .. "for the actions you haven't bound yourself in Keybindings > AddOns > Stjartgruppen.",
         true, function() ns.UpdateMarkWheel() end)
 

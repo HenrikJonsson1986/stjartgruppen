@@ -17,4 +17,5 @@ read_globals = {
     "C_RestrictedActions", "InCombatLockdown",
     "SecureHandlerWrapScript", "C_Texture", "CANCEL", "GetBindingKey", "Settings", "MinimalSliderWithSteppersMixin", "GetBindingAction", "GetBindingText", "SecureHandlerSetFrameRef", "GetCursorPosition", "UnitGUID", "SetOverrideBindingClick", "ClearOverrideBindings",
     "Ambiguate", "C_FriendList", "C_GuildInfo", "GetNumGuildMembers", "GetGuildRosterInfo", "time",
+    "IsInInstance",
 }

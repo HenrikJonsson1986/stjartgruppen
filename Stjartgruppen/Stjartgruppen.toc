@@ -2,7 +2,8 @@
 ## Title: Stjartgruppen
 ## Notes: Silly little extras for a group of friends: a raid marker wheel, a message of the day, and a heads-up when a friend has a newer version.
 ## Author: Henrik
-## Version: 0.6.0
+## Version: 0.7.0
+## OptionalDeps: BattleMarks
 ## SavedVariables: StjartgruppenDB
 
 Messages.lua

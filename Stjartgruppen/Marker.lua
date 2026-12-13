@@ -8,35 +8,24 @@
 -- are the defaults, used only while you haven't bound that action or used that key yourself):
 --   Ctrl + hold middle button  marker wheel around the cursor. Move the cursor in the
 --                              direction of a marker (any distance) and let go to put it
---                              on the mob under the mouse when you pressed, otherwise on
---                              your target. The red X removes the marker. Letting go near
---                              the middle cancels.
+--                              on your target (only your target: hovering over a mob
+--                              doesn't count). The red X removes the marker. Letting go
+--                              near the middle cancels. With no target nothing opens.
 --   Alt + hold middle button   ping wheel: Attack, On My Way, Warning, Assist, the same way.
 --                              It pings the unit under the mouse when you pressed; with no
 --                              unit there it's a plain /ping and Blizzard picks the spot.
---   Ctrl + scroll up           next marker: Skull, Cross, Square, Moon, Triangle, Diamond, Circle, Star
---   Ctrl + scroll down         previous marker
---   Ctrl + Shift + scroll up   start again from Skull
--- The same button works from a macro:  /click StjartgruppenMarkRotate
---   press        next marker
---   Shift+press  start again from Skull
---   Ctrl+press   remove the marker
--- Scrolling and the macro mark the unit under the mouse, otherwise the target.
--- Out of combat, a different mob (or the end of a fight) starts the count again from Skull.
 -- The default keys are override bindings (/sg mark wheel off turns them off).
+-- The secure button keeps its old name (StjartgruppenMarkRotate, from the marker rotator
+-- removed in 0.7.0) so keybindings players already set for the wheels keep working.
 local _, ns = ...
 
 local BUTTON_NAME = "StjartgruppenMarkRotate"
-ns.MARK_MACRO = "/click " .. BUTTON_NAME
 
 -- The bindable actions (see Bindings.xml). `button` is the mouse button name the binding
 -- "clicks" with; the secure snippet reads it. `keys` are the default keys.
 local ACTIONS = {
     { button = "MarkMenu", short = "Marker wheel", label = "Marker wheel (hold)", keys = { "CTRL-BUTTON3" } },
     { button = "PingMenu", short = "Ping wheel", label = "Ping wheel (hold)", keys = { "ALT-BUTTON3" } },
-    { button = "WheelUp", short = "Next marker", label = "Next marker (Shift: start from Skull)",
-      keys = { "CTRL-MOUSEWHEELUP", "CTRL-SHIFT-MOUSEWHEELUP" } },
-    { button = "WheelDown", short = "Previous marker", label = "Previous marker", keys = { "CTRL-MOUSEWHEELDOWN" } },
 }
 BINDING_HEADER_STJARTGRUPPEN = "Stjartgruppen"
 for _, action in ipairs(ACTIONS) do
@@ -102,26 +91,53 @@ local WHEELS = {
 }
 
 -- Runs in the restricted (secure) environment before Blizzard's click handler.
--- Key bindings send a "down" and usually an "up" click, /click sends only "up".
+-- Key bindings send a "down" click on press and an "up" click on release.
 --
--- Wheels: the press opens the wheel. If a unit is under the mouse it's put in the (empty)
--- focus slot with "/focus mouseover", because by the time you let go the mouse is
--- somewhere else. The release picks the slot by the direction of the cursor from the
--- middle, marks or pings the focus and clears the focus again. If you already use a
--- focus, the marker wheel marks your target and the ping wheel sends a plain /ping.
+-- Wheels: the press opens the wheel. The marker wheel needs a target and only ever marks
+-- your target. For the ping wheel, a unit under the mouse is put in the (empty) focus slot
+-- with "/focus mouseover", because by the time you let go the mouse is somewhere else.
+-- The release picks the slot by the direction of the cursor from the middle, then marks
+-- your target, or pings the focus and clears the focus again. If you already use a focus,
+-- the ping wheel sends a plain /ping.
 -- "unit" is set to "none" for the macros: Blizzard skips the click if the button's unit
 -- doesn't exist, and an old "target" may not (SecureTemplates.lua:722).
---
--- Scrolling: the marker is picked on the first click of a press. The matching "up"
--- keeps the same choice: "set" does nothing if the unit already has that marker, so
--- the press marks once whichever of the two clicks Blizzard's handler acts on.
+-- Battle Marks wheel. With the Battle Marks addon, the marker wheel key opens this one instead
+-- while you're in a battleground, where only the leader and assistants may set raid markers.
+-- value = the word /mark takes ("kill" ... "clear"); a pick runs "/mark <value>" as a macro line.
+-- Icons and names come from Battle Marks itself (its global BattleMarks table), so they always
+-- match what it draws on nameplates. The .toc's OptionalDeps loads Battle Marks first.
+local BATTLE_MARKS = _G.BattleMarks
+local hasBattleMarks = type(BATTLE_MARKS) == "table" and type(BATTLE_MARKS.marks) == "table"
+    and #BATTLE_MARKS.marks > 0 and type(BATTLE_MARKS.clear) == "table"
+if hasBattleMarks then
+    local entries, slots = {}, {}
+    -- Six marks: the first straight up, "remove" straight down, three on the right (45 apart)
+    -- and two on the left (60 apart). Any other count is spread evenly, "remove" last.
+    local SIX = { 0, 45, 90, 135, 240, 300 }
+    local count = #BATTLE_MARKS.marks
+    for i, mark in ipairs(BATTLE_MARKS.marks) do
+        entries[mark.key] = mark
+        slots[i] = { value = mark.key, angle = (count == 6) and SIX[i] or (i - 1) * 360 / (count + 1) }
+    end
+    local clear = BATTLE_MARKS.clear
+    entries[clear.key] = clear
+    slots[#slots + 1] = { value = clear.key, angle = (count == 6) and 180 or count * 360 / (count + 1) }
+    WHEELS[#WHEELS + 1] = {
+        id = "b", button = "MarkMenu", frameName = "StjartgruppenBattleMarksWheel",
+        slots = slots,
+        icon = function(tex, value) tex:SetTexture(entries[value].texture) end,
+        name = function(value) return entries[value].label end,
+    }
+end
+
 local PICK_NEXT = [[
     if button == "MarkMenu" or button == "PingMenu" then
-        local w = (button == "MarkMenu") and "m" or "p"
+        -- "sg-markwheel" is "b" (Battle Marks) in a battleground with Battle Marks, else "m".
+        local w = (button == "MarkMenu") and (self:GetAttribute("sg-markwheel") or "m") or "p"
         local ring = self:GetFrameRef(w .. "ring")
         if down and not ring:IsShown() then
-            local borrow = UnitExists("mouseover") and not UnitExists("focus")
-            if w == "m" and not borrow and not UnitExists("target") then return false end
+            if w ~= "p" and not UnitExists("target") then return false end
+            local borrow = w == "p" and UnitExists("mouseover") and not UnitExists("focus")
             self:SetAttribute("sg-borrowed", borrow)
             ring:ClearAllPoints()
             ring:SetPoint("CENTER", "$cursor")
@@ -141,7 +157,6 @@ local PICK_NEXT = [[
         ring:Hide()
         local borrowed = self:GetAttribute("sg-borrowed")
         self:SetAttribute("sg-borrowed", nil)
-        self:SetAttribute("sg-pressed", nil)
         self:SetAttribute("useOnKeyDown", down and true or false)
 
         local value
@@ -170,20 +185,10 @@ local PICK_NEXT = [[
             elseif borrowed then
                 text = "/clearfocus"
             end
+        elseif w == "b" then
+            if value then text = "/mark " .. value end
         else
-            if value == 0 then
-                self:SetAttribute("sg-step", 0)
-            elseif value then
-                self:SetAttribute("sg-step", 9 - value) -- Ctrl + scroll goes on from here
-            end
-            if borrowed then
-                text = "/clearfocus"
-                if value == 0 then
-                    text = "/tm [@focus,exists] 0\n/clearfocus"
-                elseif value then
-                    text = "/tm [@focus,exists] !" .. value .. "\n/clearfocus"
-                end
-            elseif value then
+            if value then
                 self:SetAttribute("type", "raidtarget")
                 self:SetAttribute("unit", "target")
                 if value == 0 then
@@ -201,70 +206,12 @@ local PICK_NEXT = [[
         self:SetAttribute("macrotext", text)
         return
     end
-
-    self:SetAttribute("type", "raidtarget")
-    if down then
-        self:SetAttribute("sg-pressed", button)
-        self:SetAttribute("useOnKeyDown", true)
-    else
-        self:SetAttribute("useOnKeyDown", false)
-        if self:GetAttribute("sg-pressed") == button then
-            self:SetAttribute("sg-pressed", nil)
-            return
-        end
-    end
-
-    if UnitExists("mouseover") then
-        self:SetAttribute("unit", "mouseover")
-    else
-        self:SetAttribute("unit", "target")
-    end
-
-    local wheel = (button == "WheelUp" or button == "WheelDown")
-    if not wheel and IsControlKeyDown() then
-        self:SetAttribute("action", "clear")
-        self:SetAttribute("sg-step", 0) -- the next mark starts again from Skull
-        return
-    end
-    self:SetAttribute("action", "set")
-
-    local step = self:GetAttribute("sg-step") or 0
-    if button == "WheelDown" then
-        if step < 2 then
-            step = 8
-        else
-            step = step - 1
-        end
-    else
-        if IsShiftKeyDown() then
-            step = 0
-        end
-        step = step % 8 + 1
-    end
-    self:SetAttribute("sg-step", step)
-    self:SetAttribute("marker", 9 - step) -- step 1 = Skull (8) ... step 8 = Star (1)
+    return false -- anything else (e.g. an old /click macro) does nothing
 ]]
 
 local inCombat = (C_RestrictedActions and C_RestrictedActions.InCombatLockdown) or InCombatLockdown
 
 local button
-local lastGUID -- the mob the rotator last aimed at
-
--- Addons can't read a unit's marker (GetRaidTargetIndex returns a secret value), and
--- the secure snippet can't tell mobs apart. So this insecure PreClick resets the
--- count when you aim at a different mob, which makes a new mob start at Skull.
--- Attributes can only be changed by addon code out of combat; in combat the count
--- just carries on (Skull, Cross, ... for the adds).
-local function preClick(self, mouseButton)
-    if inCombat() or mouseButton == "PingMenu" then return end
-    local unit = UnitExists("mouseover") and "mouseover" or "target"
-    local guid = UnitGUID(unit)
-    if guid == nil or issecretvalue(guid) then return end
-    if guid ~= lastGUID then
-        lastGUID = guid
-        self:SetAttribute("sg-step", 0)
-    end
-end
 
 -- Slot directions (unit vectors, y up) and icon offsets in pixels.
 for _, wheel in ipairs(WHEELS) do
@@ -440,8 +387,6 @@ local function createButton()
     button:SetAttribute("action", "set")
     button:SetAttribute("marker", 8)
     button:SetAttribute("useOnKeyDown", false)
-    button:SetAttribute("sg-step", 0)
-    button:SetScript("PreClick", preClick)
 
     -- The wheel layouts, for the secure snippet.
     button:SetAttribute("sg-area", PICK_AREA)
@@ -511,23 +456,42 @@ function ns.MarkKeys()
     return list
 end
 
+-- Which wheel the marker key opens: the Battle Marks wheel in a battleground (instance type
+-- "pvp") when Battle Marks is installed, the raid marker wheel everywhere else.
+local function applyMarkWheel()
+    local wheel = "m"
+    if hasBattleMarks then
+        local _, instanceType = IsInInstance()
+        if instanceType == "pvp" then wheel = "b" end
+    end
+    button:SetAttribute("sg-markwheel", wheel)
+end
+
 -- Secure frames and bindings can't be changed in combat (e.g. a /reload mid-fight),
--- so wait for combat to end. Ending a fight also starts the count again from Skull.
+-- so wait for combat to end.
 local wantBindings = false
+local wantMarkWheel = false
 local events = CreateFrame("Frame")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:RegisterEvent("UPDATE_BINDINGS") -- you changed a key in the Keybindings menu
+events:RegisterEvent("PLAYER_ENTERING_WORLD") -- every loading screen, so also into and out of battlegrounds
 events:SetScript("OnEvent", function(_, event)
     if event == "UPDATE_BINDINGS" then
         if button and not inCombat() then applyBindings() else wantBindings = true end
         return
     end
+    if event == "PLAYER_ENTERING_WORLD" then
+        if button and not inCombat() then applyMarkWheel() else wantMarkWheel = true end
+        return
+    end
     if not button then createButton() end
-    button:SetAttribute("sg-step", 0)
-    lastGUID = nil
     if wantBindings then
         wantBindings = false
         applyBindings()
+    end
+    if wantMarkWheel then
+        wantMarkWheel = false
+        applyMarkWheel()
     end
 end)
 

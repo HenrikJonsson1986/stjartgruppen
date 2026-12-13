@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+- New: with the Battle Marks addon installed, the marker wheel shows Battle Marks (Kill, Protect, Healer, Flag carrier, Danger, Watch, and Remove) while you're in a battleground, where only the leader and assistants may set raid markers. Same key, same way to pick. Everywhere else it's the raid marker wheel as before.
+- Changed: the marker wheel only marks your target. It no longer marks the mob under the mouse, so target the mob first. With no target the wheel doesn't open. The ping wheel still pings the mob under the mouse.
+- Removed: the marker rotator (Ctrl + scroll for next / previous marker, Ctrl + Shift + scroll, and the /click StjartgruppenMarkRotate macro) and its two keybindings. The marker wheel does the job now. Keybindings you set for the marker and ping wheels keep working.
+
 ## 0.6.0
 - New: ping wheel. Hold Alt and the middle mouse button (or your own key) and pick Attack, On My Way, Warning or Assist by direction. It pings the mob under your mouse, using the game's ping system. Same look as the marker wheel.
 - The middle of the wheels shows the group's hero in a round portrait.

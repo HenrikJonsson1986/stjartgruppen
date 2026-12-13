@@ -4,12 +4,11 @@ Silly little extras for a group of friends in WoW: Forever.
 
 ## What it does
 - A Message of the day window at login with a random kind word about you (turn it off with `/sg motd off`).
-- Marker wheel: hold Ctrl and the middle mouse button over a mob (or with a target), move the mouse toward a marker on the wheel that appears, and let go. It marks the mob that was under your mouse, otherwise your target. Skull is straight up, and the red X (straight down) removes the marker, letting go in the middle cancels. Works in combat.
+- Marker wheel: target a mob, hold Ctrl and the middle mouse button, move the mouse toward a marker on the wheel that appears, and let go. It marks your target (hovering over a mob doesn't count). Skull is straight up, and the red X (straight down) removes the marker, letting go in the middle cancels. Works in combat. With the Battle Marks addon, it shows Battle Marks while you're in a battleground.
 - Ping wheel: hold Alt and the middle mouse button and pick Attack, On My Way, Warning or Assist the same way. It pings the mob under your mouse, using the game's own ping system.
-- Marker rotator: hold Ctrl and scroll up to put the next raid marker (Skull, Cross, Square, Moon, ...) on the mob under your mouse or your target, scroll down for the previous one. A new mob starts at Skull. It also works as a macro (`/click StjartgruppenMarkRotate`; Shift starts again from Skull, Ctrl removes the marker). Works in combat, because it uses Blizzard's own marker button.
 - If a friend in your party or guild has a newer version, you get a one-line reminder to update.
 
-The marker keys can be changed in Options > Keybindings > AddOns > Stjartgruppen. Ctrl + middle mouse (markers), Alt + middle mouse (pings) and Ctrl + scroll are the defaults.
+The marker keys can be changed in Options > Keybindings > AddOns > Stjartgruppen. Ctrl + middle mouse (markers) and Alt + middle mouse (pings) are the defaults.
 
 ## Commands
 - `/sg motd` - show the message of the day again (`/sg motd off` or `on` to change the login window)
