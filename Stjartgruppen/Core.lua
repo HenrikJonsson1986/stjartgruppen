@@ -90,7 +90,7 @@ frame:SetScript("OnEvent", function(_, event, arg1, arg2)
         if remote then
             if isNewer(remote, myVersion) and notifiedVersion ~= remote then
                 notifiedVersion = remote
-                say(("a friend has version %s (you have %s). Update Stjartgruppen in the CurseForge app!"):format(remote, myVersion))
+                say(("a friend has version %s (you have %s). Download it again from the Stjartgruppen link and run the installer."):format(remote, myVersion))
             end
             return
         end
