@@ -4,4 +4,13 @@
 	     button's secure snippet reads. -->
 	<Binding name="CLICK StjartgruppenMarkRotate:MarkMenu" header="STJARTGRUPPEN" category="ADDONS"/>
 	<Binding name="CLICK StjartgruppenMarkRotate:PingMenu" category="ADDONS"/>
+	<!-- Battle Marks on your target (BattleMarks.lua sets their names). -->
+	<Binding name="STJARTGRUPPEN_MARK_1" category="ADDONS">StjartgruppenBattleMarks.MarkTarget(1)</Binding>
+	<Binding name="STJARTGRUPPEN_MARK_2" category="ADDONS">StjartgruppenBattleMarks.MarkTarget(2)</Binding>
+	<Binding name="STJARTGRUPPEN_MARK_3" category="ADDONS">StjartgruppenBattleMarks.MarkTarget(3)</Binding>
+	<Binding name="STJARTGRUPPEN_MARK_4" category="ADDONS">StjartgruppenBattleMarks.MarkTarget(4)</Binding>
+	<Binding name="STJARTGRUPPEN_MARK_5" category="ADDONS">StjartgruppenBattleMarks.MarkTarget(5)</Binding>
+	<Binding name="STJARTGRUPPEN_MARK_6" category="ADDONS">StjartgruppenBattleMarks.MarkTarget(6)</Binding>
+	<Binding name="STJARTGRUPPEN_MARK_CLEAR" category="ADDONS">StjartgruppenBattleMarks.MarkTarget(0)</Binding>
+	<Binding name="STJARTGRUPPEN_MARK_RESET" category="ADDONS">StjartgruppenBattleMarks.ResetAll()</Binding>
 </Bindings>

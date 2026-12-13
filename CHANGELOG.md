@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.7.0
-- New: with the Battle Marks addon installed, the marker wheel shows Battle Marks (Kill, Protect, Healer, Flag carrier, Danger, Watch, and Remove) while you're in a battleground, where only the leader and assistants may set raid markers. Same key, same way to pick. Everywhere else it's the raid marker wheel as before.
+- New: Battle Marks, marks for battlegrounds that everyone can set (raid markers need leader or assistant there): Kill, Protect, Healer, Flag carrier, Danger and Watch, with their own icons. Everyone in your group who runs Stjartgruppen sees them next to the player's nameplate, on the target frame and on the raid frames. Set them with /mark kill (and so on, also in macros), key bindings, or the marker wheel: in a battleground the wheel shows Battle Marks instead of raid markers. Same key, same way to pick.
 - Changed: the marker wheel only marks your target. It no longer marks the mob under the mouse, so target the mob first. With no target the wheel doesn't open. The ping wheel still pings the mob under the mouse.
 - Removed: the marker rotator (Ctrl + scroll for next / previous marker, Ctrl + Shift + scroll, and the /click StjartgruppenMarkRotate macro) and its two keybindings. The marker wheel does the job now. Keybindings you set for the marker and ping wheels keep working.
 

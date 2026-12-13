@@ -101,12 +101,12 @@ local WHEELS = {
 -- the ping wheel sends a plain /ping.
 -- "unit" is set to "none" for the macros: Blizzard skips the click if the button's unit
 -- doesn't exist, and an old "target" may not (SecureTemplates.lua:722).
--- Battle Marks wheel. With the Battle Marks addon, the marker wheel key opens this one instead
--- while you're in a battleground, where only the leader and assistants may set raid markers.
+-- Battle Marks wheel. The marker wheel key opens this one instead while you're in a
+-- battleground, where only the leader and assistants may set raid markers.
 -- value = the word /mark takes ("kill" ... "clear"); a pick runs "/mark <value>" as a macro line.
--- Icons and names come from Battle Marks itself (its global BattleMarks table), so they always
--- match what it draws on nameplates. The .toc's OptionalDeps loads Battle Marks first.
-local BATTLE_MARKS = _G.BattleMarks
+-- Icons and names come from BattleMarks.lua (loaded before this file), so they always match
+-- what it draws on nameplates.
+local BATTLE_MARKS = ns.battleMarks
 local hasBattleMarks = type(BATTLE_MARKS) == "table" and type(BATTLE_MARKS.marks) == "table"
     and #BATTLE_MARKS.marks > 0 and type(BATTLE_MARKS.clear) == "table"
 if hasBattleMarks then
@@ -132,7 +132,7 @@ end
 
 local PICK_NEXT = [[
     if button == "MarkMenu" or button == "PingMenu" then
-        -- "sg-markwheel" is "b" (Battle Marks) in a battleground with Battle Marks, else "m".
+        -- "sg-markwheel" is "b" (Battle Marks) in a battleground, else "m" (raid markers).
         local w = (button == "MarkMenu") and (self:GetAttribute("sg-markwheel") or "m") or "p"
         local ring = self:GetFrameRef(w .. "ring")
         if down and not ring:IsShown() then
@@ -457,7 +457,7 @@ function ns.MarkKeys()
 end
 
 -- Which wheel the marker key opens: the Battle Marks wheel in a battleground (instance type
--- "pvp") when Battle Marks is installed, the raid marker wheel everywhere else.
+-- "pvp"), the raid marker wheel everywhere else.
 local function applyMarkWheel()
     local wheel = "m"
     if hasBattleMarks then

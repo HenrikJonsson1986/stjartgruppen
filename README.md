@@ -7,6 +7,9 @@ WoW: Forever addon (Interface 16001). Source lives here in `_dev/projects/Stjart
 2. Lint (from this folder): `& "C:\Program Files (x86)\World of Warcraft\_dev\tools\luacheck\luacheck.exe" --config .luacheckrc Stjartgruppen`
 3. Test in game: `python -I build.py --install`, then `/reload` (a brand-new addon or texture file needs a full game restart).
 
+## Battle Marks icons
+The Battle Marks icons (`Stjartgruppen/Media/mark-*.tga`) are painted with ComfyUI on the worker PC and converted with rembg: scripts in `art-bible/marks/`, rules and steps in `art-bible/MARKS.md`.
+
 ## Releasing a new version (the update flow)
 1. `python -I build.py --bump patch --notes "What changed"` (use `minor` for new features). This raises the version in the .toc, adds a CHANGELOG entry, and writes to `dist/`:
    - `Stjartgruppen-<version>.zip` (for CurseForge; the only versioned zip kept there, so the wrong one can't be uploaded)

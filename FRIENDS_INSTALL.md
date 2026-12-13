@@ -23,3 +23,9 @@ Updates: click **Update all** under My Addons now and then. Or switch on "Automa
 
 Updates: download from the same link again and run the installer again. Your settings are kept.
 If the game tells you a friend has a newer version, that's your cue.
+
+---
+
+**Battle Marks in battlegrounds**
+
+In a battleground, Ctrl + middle mouse opens the Battle Marks wheel (Kill, Protect, Healer, Flag carrier, Danger, Watch) on your target. Or type `/mark kill`, also in a macro. Everyone in the group with Stjartgruppen sees the mark next to the player's nameplate and on the raid frames.

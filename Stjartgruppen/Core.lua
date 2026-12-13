@@ -106,6 +106,7 @@ local function help()
     print("  /sg motd off | on - stop (or start) showing it at login")
     print("  /sg options - open the options (also in Options > AddOns > Stjartgruppen)")
     print("  /sg mark - marker and ping wheels: your keys and how to change them")
+    print("  /mark - Battle Marks: marks for battlegrounds that everyone can set (/mark kill, /mark list ...)")
     print("  /sg version - show your version")
 end
 
@@ -139,7 +140,7 @@ SlashCmdList["STJARTGRUPPEN"] = function(msg)
         print("  Change the keys in Options > Keybindings > AddOns > Stjartgruppen.")
         print("  Marker wheel: hold the key, move the mouse toward a marker (or the red X to remove) and let go. Let go in the middle to cancel.")
         print("  Ping wheel: the same, with Attack, On My Way, Warning and Assist.")
-        print("  In a battleground with the Battle Marks addon, the marker wheel shows Battle Marks instead (raid markers need leader or assistant there).")
+        print("  In a battleground the marker wheel shows Battle Marks instead (raid markers need leader or assistant there). /mark for more.")
         print("  Default keys (Ctrl + middle mouse, Alt + middle mouse) are " .. (StjartgruppenDB.markWheel and "on" or "off")
             .. ": /sg mark wheel off (or on). They're only used for actions you haven't bound yourself.")
     elseif cmd == "version" then

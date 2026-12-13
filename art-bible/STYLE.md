@@ -65,6 +65,7 @@ Then describe the single object. Add: "Centered, on a fully transparent backgrou
 - Short and friendly. Swedish in-jokes are welcome in quips; UI labels stay plain English.
 
 ## Where it's used
+- `Media/mark-*.tga`: the Battle Marks icons; their own rules are in `MARKS.md`.
 - `Media/logo.tga`: MOTD window (from `logo-v2.png`).
 - `Media/wheel-ring.tga`: the marker wheel's ring (`Marker.lua`).
 - `Media/wheel-face.tga`: the hero's face in the middle of the wheel, a round portrait from the logo with a soft feathered edge (source: `art-bible/source/face-round.png`).
